@@ -1,4 +1,4 @@
-export const CURRENT_VERSION = '20250804231933';
+export const CURRENT_VERSION = '20261227000300';
 
 export enum UpdateStatus {
   HAS_UPDATE = 'has_update',
