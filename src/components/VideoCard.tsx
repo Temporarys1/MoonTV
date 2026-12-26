@@ -23,6 +23,7 @@ interface VideoCardProps {
   id?: string;
   source?: string;
   title?: string;
+  typeName?: string;
   query?: string;
   poster?: string;
   episodes?: number;
@@ -117,6 +118,7 @@ function VideoPoster({
 export default function VideoCard({
   id,
   title = '',
+  typeName,
   query = '',
   poster = '',
   episodes,
@@ -173,6 +175,8 @@ export default function VideoCard({
   }, [isAggregate, items]);
 
   const actualTitle = aggregateData?.first.title ?? title;
+  // 分类只用于卡片展示，播放页和收藏用原始片名匹配其他源。
+  const displayTitle = typeName ? `${actualTitle} ${typeName}` : actualTitle;
   const actualPoster = aggregateData?.first.poster ?? poster;
   const actualSource = aggregateData?.first.source ?? source;
   const actualId = aggregateData?.first.id ?? id;
@@ -451,11 +455,11 @@ export default function VideoCard({
       <div className='mt-2 text-center'>
         <div className='relative'>
           <span className='block text-sm font-semibold truncate text-gray-900 dark:text-gray-100 transition-colors duration-300 ease-in-out group-hover:text-green-600 dark:group-hover:text-green-400 peer'>
-            {actualTitle}
+            {displayTitle}
           </span>
           {/* 自定义 tooltip */}
           <div className='absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded-md shadow-lg opacity-0 invisible peer-hover:opacity-100 peer-hover:visible transition-all duration-200 ease-out delay-100 whitespace-nowrap pointer-events-none'>
-            {actualTitle}
+            {displayTitle}
             <div className='absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800'></div>
           </div>
         </div>

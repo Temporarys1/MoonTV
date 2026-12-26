@@ -335,7 +335,8 @@ function SearchPageClient() {
                       >
                         <VideoCard
                           id={item.id}
-                          title={item.title + ' ' + item.type_name}
+                          title={item.title}
+                          typeName={item.type_name}
                           poster={item.poster}
                           episodes={item.episodes.length}
                           source={item.source}

@@ -61,6 +61,17 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
 }) => {
   const router = useRouter();
   const pageCount = Math.ceil(totalEpisodes / episodesPerPage);
+  const duplicateNames = useMemo(() => {
+    const keys = new Map<string, string>();
+    const duplicates = new Set<string>();
+    for (const { source_name, source } of availableSources) {
+      if (keys.has(source_name) && keys.get(source_name) !== source) {
+        duplicates.add(source_name);
+      }
+      keys.set(source_name, source);
+    }
+    return duplicates;
+  }, [availableSources]);
 
   // 存储每个源的视频信息
   const [videoInfoMap, setVideoInfoMap] = useState<Map<string, VideoInfo>>(
@@ -460,6 +471,7 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
             availableSources.length > 0 && (
               <div className='flex-1 overflow-y-auto space-y-2 pb-20'>
                 {availableSources
+                  .slice()
                   .sort((a, b) => {
                     const aIsCurrent =
                       a.source?.toString() === currentSource?.toString() &&
@@ -560,8 +572,10 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
 
                           {/* 源名称和集数信息 - 垂直居中 */}
                           <div className='flex items-center justify-between'>
-                            <span className='text-xs px-2 py-1 border border-gray-500/60 rounded text-gray-700 dark:text-gray-300'>
+                            <span className='break-all text-xs px-2 py-1 border border-gray-500/60 rounded text-gray-700 dark:text-gray-300'>
                               {source.source_name}
+                              {duplicateNames.has(source.source_name) &&
+                                `（${source.source}）`}
                             </span>
                             {source.episodes.length > 1 && (
                               <span className='text-xs text-gray-500 dark:text-gray-400 font-medium'>
